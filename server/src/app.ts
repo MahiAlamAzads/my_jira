@@ -4,7 +4,7 @@ import helmet from "helmet";
 import dotenv from "dotenv";
 import { asyncHandler } from "./middleware/asyncHandler.js";
 import { errorHandler } from "./middleware/errorHandler.js";
-import authRouter from "./modules/auth/login/login.route.js";
+import appRouter from "./modules/index.js";
 import { sendSuccess, sendError } from "./utils/apiResponse.js";
 
 
@@ -42,7 +42,7 @@ app.get("/api/v1", asyncHandler((_req, res) => {
   });
 }));
 
-app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/", appRouter);
 
 // 404 handler
 app.use((_req, res) => {
