@@ -32,10 +32,10 @@ export const registerUser = async (data: registerInput) => {
   const hashedPassword = await bcrypt.hash(password, 12);
 
   const writeUser = await pool.query(
-    `INSERT INTO users (name, email)
+    `INSERT INTO users (name, email, password)
     VALUES ($1, $2, $3)
     RETURNING *`,
-    [name, email],
+    [name, email, hashedPassword],
   );
 
   const newUser = writeUser;
