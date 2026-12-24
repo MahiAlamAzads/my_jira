@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { pool } from "../../../db";
+import { AppError } from "../../../errors/AppError";
 
 interface LoginInput {
   email: string;
@@ -23,14 +24,14 @@ export const loginUser = async (data: LoginInput) => {
   const user = result.rows[0];
 
   if (!user) {
-    throw new Error("Invalid email or password");
+    throw new AppError("Invalid email or password", 401);
   }
 
   // Verify password
   const isValid = await bcrypt.compare(password, user.password);
 
   if (!isValid) {
-    throw new Error("Invalid email or password");
+    throw new AppError("Invalid email or password", 401);
   }
 
   // Generate JWT

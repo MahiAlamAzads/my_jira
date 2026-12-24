@@ -12,32 +12,28 @@ async function start() {
     console.warn("Database connection failed on startup:", err);
   }
 
-  app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`🚀 Server running at http://localhost:${PORT}`);
+    console.log(`📡 Environment: ${process.env.NODE_ENV || "development"}`);
   });
+
+  // Graceful shutdown
+  const shutdown = (signal: string) => {
+    console.log(`\n${signal} received. Shutting down...`);
+
+    server.close((error) => {
+      if (error) {
+        console.error("Error during shutdown:", error);
+        process.exit(1);
+      }
+
+      console.log("HTTP server closed.");
+      process.exit(0);
+    });
+  };
+
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
+  process.on("SIGINT", () => shutdown("SIGINT"));
 }
 
 start();
-
-const server = app.listen(PORT, HOST, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
-  console.log(`📡 Environment: ${process.env.NODE_ENV || "development"}`);
-});
-
-// Graceful shutdown
-const shutdown = (signal: string) => {
-  console.log(`\n${signal} received. Shutting down...`);
-
-  server.close((error) => {
-    if (error) {
-      console.error("Error during shutdown:", error);
-      process.exit(1);
-    }
-
-    console.log("HTTP server closed.");
-    process.exit(0);
-  });
-};
-
-process.on("SIGTERM", () => shutdown("SIGTERM"));
-process.on("SIGINT", () => shutdown("SIGINT"));
