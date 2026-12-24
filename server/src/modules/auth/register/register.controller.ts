@@ -1,0 +1,21 @@
+import { Request, Response } from "express";
+import { registerUser } from "./register.service";
+import { sendSuccess, sendError } from "../../../utils/apiResponse";
+
+export const register = async (req: Request, res: Response) => {
+    const { email, password, name } = req.body;
+
+    if (!email || !password || !name) {
+      return sendError(res, {
+        statusCode: 400,
+        message: "Email ,password and name are required",
+      });
+    }
+
+    const result = await registerUser({ name, email, password });
+
+    return sendSuccess(res, {
+      message: "Login successful",
+      data: result,
+    });
+};
