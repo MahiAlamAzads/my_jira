@@ -3,19 +3,19 @@ import { registerUser } from "./register.service";
 import { sendSuccess, sendError } from "../../../utils/apiResponse";
 
 export const register = async (req: Request, res: Response) => {
-    const { email, password, name } = req.body;
-    // trying to find the bug which prevent the api to succeed
-    console.log(req.body);
-    if (!email || !password || !name) {
-      return sendError(res, {
-        statusCode: 400,
-        message: "Email ,password and name are required",
-      });
-    }
-
-    const result = await registerUser({ name, email, password });
-    return sendSuccess(res, {
-      message: "Login successful",
-      data: result,
+  const { email, password, name, username } = req.body;
+  // trying to find the bug which prevent the api to succeed
+  console.log(req.body);
+  if (!email || !password || !name || !username) {
+    return sendError(res, {
+      statusCode: 400,
+      message: "Email ,password and name are required",
     });
+  }
+
+  const result = await registerUser({ name, email, password, username });
+  return sendSuccess(res, {
+    message: "Login successful",
+    data: result,
+  });
 };

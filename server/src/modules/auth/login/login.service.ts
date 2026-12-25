@@ -35,9 +35,13 @@ export const loginUser = async (data: LoginInput) => {
   }
 
   // Generate JWT
-  const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET!, {
-    expiresIn: "1d",
-  });
+  const token = jwt.sign(
+    { userId: user.id },
+    process.env.JWT_SECRET || "12345678",
+    {
+      expiresIn: "1d",
+    },
+  );
 
   // Return response
   return {

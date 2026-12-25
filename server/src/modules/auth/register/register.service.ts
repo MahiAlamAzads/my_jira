@@ -7,10 +7,11 @@ interface registerInput {
   email: string;
   password: string;
   name: string;
+  username: string;
 }
 
 export const registerUser = async (data: registerInput) => {
-  const { email, password, name } = data;
+  const { email, password, name, username } = data;
   console.log(":1:");
   // Find user
   const result = await pool.query(
@@ -28,25 +29,29 @@ export const registerUser = async (data: registerInput) => {
   if (user) {
     throw new AppError("email already exist", 409);
   }
-console.log(":3:");
-// Verify password
-const hashedPassword = await bcrypt.hash(password, 12);
-console.log(":4:");
+  console.log(":3:");
+  // Verify password
+  const hashedPassword = await bcrypt.hash(password, 12);
+  console.log(":4:");
 
-const writeUser = await pool.query(
-  `INSERT INTO users (name, email, password)
-  VALUES ($1, $2, $3)
-  RETURNING id, name, email`,
-  [name, email, hashedPassword],
-);
-console.log(":5:");
+  const writeUser = await pool.query(
+    `INSERT INTO users (name, email, password, username)
+  VALUES ($1, $2, $3, $4)
+  RETURNING id, name, email, username`,
+    [name, email, hashedPassword, username],
+  );
+  console.log(":5:");
 
   const newUser = writeUser.rows[0];
 
   // Generate JWT
-  const token = jwt.sign({ userId: newUser.id }, process.env.JWT_SECRET!, {
-    expiresIn: "1d",
-  });
+  const token = jwt.sign(
+    { userId: newUser.id },
+    process.env.JWT_SECRET || "12345678",
+    {
+      expiresIn: "1d",
+    },
+  );
 
   // Return response
   return {
@@ -54,6 +59,7 @@ console.log(":5:");
       id: newUser.id,
       name: newUser.name,
       email: newUser.email,
+      username: newUser.username,
     },
     token,
   };
