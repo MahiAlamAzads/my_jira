@@ -1,6 +1,6 @@
 import { Router } from "express";
-import loginRoute from "./auth/login/login.route"
-import registerRoute from "./auth/register/register.route"
+import loginRoute from "./auth/login/login.route.js"
+import registerRoute from "./auth/register/register.route.js"
 
 const router = Router();
 

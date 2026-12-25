@@ -1,4 +1,4 @@
-import { sendEmail } from "./nodemailer.service";
+import { sendEmail } from "./nodemailer.service.js";
 
 // 1. Simple transactional email (e.g., Welcome or OTP)
 sendEmail({

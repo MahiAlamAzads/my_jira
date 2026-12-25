@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { registerUser } from "./register.service";
-import { sendSuccess, sendError } from "../../../utils/apiResponse";
+import { registerUser } from "./register.service.js";
+import { sendSuccess, sendError } from "../../../utils/apiResponse.js";
 
 export const register = async (req: Request, res: Response) => {
   const { email, password, name, username } = req.body;

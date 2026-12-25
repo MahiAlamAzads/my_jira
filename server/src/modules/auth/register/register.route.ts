@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { register } from "./register.controller";
-import { asyncHandler } from "../../../middleware/asyncHandler";
-import { sendSuccess } from "../../../utils/apiResponse";
+import { register } from "./register.controller.js";
+import { asyncHandler } from "../../../middleware/asyncHandler.js";
+import { sendSuccess } from "../../../utils/apiResponse.js";
 
 const router = Router();
 

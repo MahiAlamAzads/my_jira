@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { pool } from "../../../db";
-import { AppError } from "../../../errors/AppError";
+import { pool } from "../../../db.js";
+import { AppError } from "../../../errors/AppError.js";
 
 interface registerInput {
   email: string;
