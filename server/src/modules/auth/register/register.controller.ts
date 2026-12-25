@@ -4,7 +4,8 @@ import { sendSuccess, sendError } from "../../../utils/apiResponse";
 
 export const register = async (req: Request, res: Response) => {
     const { email, password, name } = req.body;
-
+    // trying to find the bug which prevent the api to succeed
+    console.log(req.body);
     if (!email || !password || !name) {
       return sendError(res, {
         statusCode: 400,
@@ -13,7 +14,6 @@ export const register = async (req: Request, res: Response) => {
     }
 
     const result = await registerUser({ name, email, password });
-
     return sendSuccess(res, {
       message: "Login successful",
       data: result,
