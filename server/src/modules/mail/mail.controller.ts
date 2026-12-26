@@ -1,12 +1,13 @@
 import { Request, Response } from "express";
 import { sendError, sendSuccess } from "../../utils/apiResponse.js";
-import { sendEmail } from "./nodemailer.service.js";
+import { sendEmail } from "./mail.service.js";
 
 export const mail = async (req: Request, res: Response) => {
-  const { to, subject, html, text, cc, bcc, attachments } = req.body;
+  console.log("opus");
+  const { to, subject, html, text, cc, bcc, attachments } = req.body ?? {};
   if (!to || !subject || !html) {
     sendError(res, {
-      message: "TO email is required",
+      message: "atleast, to, subject and html is required",
       statusCode: 404,
     });
   }
