@@ -4,7 +4,7 @@ import { sendEmail } from "./nodemailer.service.js";
 
 export const mail = async (req: Request, res: Response) => {
   const { to, subject, html, text, cc, bcc, attachments } = req.body;
-  if (!to) {
+  if (!to || !subject || !html) {
     sendError(res, {
       message: "TO email is required",
       statusCode: 404,
@@ -24,7 +24,7 @@ export const mail = async (req: Request, res: Response) => {
   console.log("result for NODEMAILER: ", result);
 
   return sendSuccess(res, {
-    message: "message sent successful successful",
+    message: "message sent successful",
     data: result,
   });
 };
