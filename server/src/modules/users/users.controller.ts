@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { AuthRequest } from "../../types/auth.js";
-import { getAllUsers, getUserById } from "./users.service.js";
+import { getUsers, getUserById } from "./users.service.js";
 import { sendError, sendSuccess } from "../../utils/apiResponse.js";
 
 export const getMyProfile = async (req: AuthRequest, res: Response) => {
@@ -15,7 +15,7 @@ export const getMyProfile = async (req: AuthRequest, res: Response) => {
   const user = await getUserById(userId);
   if (!user) {
     return sendError(res, {
-      statusCode: 401,
+      statusCode: 404,
       message: "User not found",
     });
   }
@@ -47,11 +47,22 @@ export const findUserById = async (
 };
 
 export const findAllUsers = async (req: Request, res: Response) => {
-  const users = await getAllUsers();
-  if (!users) {
-    return sendError(res, {
-      statusCode: 404,
-      message: "No users found",
-    });
-  }
+  const name = typeof req.query.name === "string" ? req.query.name : undefined;
+  const email =
+    typeof req.query.email === "string" ? req.query.email : undefined;
+  const limit =
+    typeof req.query.limit === "string" ? Number(req.query.limit) : undefined;
+  const offset =
+    typeof req.query.offset === "string" ? Number(req.query.offset) : undefined;
+  const users = await getUsers({
+    name,
+    email,
+    limit,
+    offset,
+  });
+
+  return sendSuccess(res, {
+    message: "Users retrieved successfully",
+    data: users,
+  });
 };
