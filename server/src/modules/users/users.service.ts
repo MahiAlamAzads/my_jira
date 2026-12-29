@@ -11,8 +11,8 @@ const USER_PUBLIC_FIELDS = `
 interface UserFilters {
   name?: string | undefined;
   email?: string | undefined;
-  limit?: number | undefined;
-  offset?: number | undefined;
+  limit?: number | null;
+  offset?: number | null;
 }
 
 const getUserById = async (userId: string) => {

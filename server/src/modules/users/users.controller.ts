@@ -15,7 +15,7 @@ export const getMyProfile = async (req: AuthRequest, res: Response) => {
   const user = await getUserById(userId);
   if (!user) {
     return sendError(res, {
-      statusCode: 401,
+      statusCode: 404,
       message: "User not found",
     });
   }
@@ -51,13 +51,13 @@ export const findAllUsers = async (req: Request, res: Response) => {
   const users = await getUsers({
     name: name as string,
     email: email as string,
-    limit: limit ? parseInt(limit as string, 10) : undefined,
-    offset: offset ? parseInt(offset as string, 10) : undefined,
+    limit: limit ? parseInt(limit as string, 10) : null,
+    offset: offset ? parseInt(offset as string, 10) : null,
   });
   if (users.length === 0) {
-    return sendError(res, {
-      statusCode: 404,
-      message: "No users found",
+    return sendSuccess(res, {
+      message: "Users not found",
+      data: [],
     });
   }
 
