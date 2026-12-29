@@ -11,8 +11,8 @@ const USER_PUBLIC_FIELDS = `
 interface UserFilters {
   name?: string | undefined;
   email?: string | undefined;
-  limit?: number | null;
-  offset?: number | null;
+  limit?: number | undefined;
+  offset?: number | undefined;
 }
 
 const getUserById = async (userId: string) => {
@@ -34,8 +34,17 @@ const getUsers = async ({
   limit = 50,
   offset = 0,
 }: UserFilters = {}) => {
-  const safeLimit = Math.min(Math.max(1, limit), 100);
-  const safeOffset = Math.max(0, offset);
+  const safeLimit =
+    typeof limit === "number" &&
+    Number.isInteger(limit) &&
+    limit > 0 &&
+    limit <= 100
+      ? limit
+      : 50;
+  const safeOffset =
+    typeof offset === "number" && Number.isInteger(offset) && offset >= 0
+      ? offset
+      : 0;
 
   const searchName = name?.trim() || null;
   const searchEmail = email?.trim() || null;
