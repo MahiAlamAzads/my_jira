@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { AuthRequest } from "../../types/auth.js";
-import { getAllUsers, getUserById } from "./users.service.js";
+import { getUsers, getUserById } from "./users.service.js";
 import { sendError, sendSuccess } from "../../utils/apiResponse.js";
 
 export const getMyProfile = async (req: AuthRequest, res: Response) => {
@@ -47,7 +47,13 @@ export const findUserById = async (
 };
 
 export const findAllUsers = async (req: Request, res: Response) => {
-  const users = await getAllUsers();
+  const { name, email, limit, offset } = req.query;
+  const users = await getUsers({
+    name: name as string,
+    email: email as string,
+    limit: limit ? parseInt(limit as string, 10) : undefined,
+    offset: offset ? parseInt(offset as string, 10) : undefined,
+  });
   if (!users) {
     return sendError(res, {
       statusCode: 404,

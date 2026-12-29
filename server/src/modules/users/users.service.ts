@@ -1,4 +1,3 @@
-
 import { pool } from "../../db.js";
 
 const USER_PUBLIC_FIELDS = `
@@ -12,8 +11,8 @@ const USER_PUBLIC_FIELDS = `
 interface UserFilters {
   name?: string;
   email?: string;
-  limit?: number;
-  offset?: number;
+  limit?: number | undefined;
+  offset?: number | undefined;
 }
 
 const getUserById = async (userId: string) => {
@@ -38,7 +37,7 @@ const getUsers = async ({
   const safeLimit = Math.min(Math.max(1, limit), 100);
   const safeOffset = Math.max(0, offset);
 
-  const searchName = name?.trim() || null;
+  const searchName = name?.trim();
   const searchEmail = email?.trim() || null;
 
   const result = await pool.query(
