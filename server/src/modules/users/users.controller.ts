@@ -47,19 +47,19 @@ export const findUserById = async (
 };
 
 export const findAllUsers = async (req: Request, res: Response) => {
-  const { name, email, limit, offset } = req.query;
+  const name = typeof req.query.name === "string" ? req.query.name : undefined;
+  const email =
+    typeof req.query.email === "string" ? req.query.email : undefined;
+  const limit =
+    typeof req.query.limit === "string" ? Number(req.query.limit) : undefined;
+  const offset =
+    typeof req.query.offset === "string" ? Number(req.query.offset) : undefined;
   const users = await getUsers({
-    name: name as string,
-    email: email as string,
-    limit: limit ? parseInt(limit as string, 10) : undefined,
-    offset: offset ? parseInt(offset as string, 10) : undefined,
+    name,
+    email,
+    limit,
+    offset,
   });
-  if (users.length === 0) {
-    return sendSuccess(res, {
-      message: "Users retrieved successfully",
-      data: [],
-    });
-  }
 
   return sendSuccess(res, {
     message: "Users retrieved successfully",
