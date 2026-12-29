@@ -9,8 +9,8 @@ const USER_PUBLIC_FIELDS = `
 `;
 
 interface UserFilters {
-  name?: string;
-  email?: string;
+  name?: string | undefined;
+  email?: string | undefined;
   limit?: number | undefined;
   offset?: number | undefined;
 }
@@ -37,7 +37,7 @@ const getUsers = async ({
   const safeLimit = Math.min(Math.max(1, limit), 100);
   const safeOffset = Math.max(0, offset);
 
-  const searchName = name?.trim();
+  const searchName = name?.trim() || null;
   const searchEmail = email?.trim() || null;
 
   const result = await pool.query(

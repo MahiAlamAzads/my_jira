@@ -54,10 +54,15 @@ export const findAllUsers = async (req: Request, res: Response) => {
     limit: limit ? parseInt(limit as string, 10) : undefined,
     offset: offset ? parseInt(offset as string, 10) : undefined,
   });
-  if (!users) {
+  if (users.length === 0) {
     return sendError(res, {
       statusCode: 404,
       message: "No users found",
     });
   }
+
+  return sendSuccess(res, {
+    message: "Users retrieved successfully",
+    data: users,
+  });
 };
